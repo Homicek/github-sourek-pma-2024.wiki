@@ -1,5 +1,7 @@
 AddHabitActivity je třída v aplikaci Habit Tracker, která slouží jako obrazovka pro přidání nového návyku nebo úpravu existujícího návyku. Tato aktivita umožňuje uživateli zadat informace o návyku (název, kategorie, priorita, datum a čas) a uložit je do databáze.
 
+Pro použití další aktivity je zapotřebí do `AndroidManifest.xml` vložit: ` <activity android:name=".AddHabitActivity" />`
+
 ## Deklarace proměnných
 ```
 private lateinit var database: HabitDatabase
