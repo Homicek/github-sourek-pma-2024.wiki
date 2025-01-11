@@ -6,29 +6,29 @@ Aplikace Habit Tracker byla vyvinuta pro správu každodenních návyků. Umož�
 
 ### 1. Zobrazení návyků
 
-Funkce:
+**Funkce**:
 
 Zobrazení všech návyků v seznamu pomocí RecyclerView.
 Možnost filtrování podle kategorií (Home, Work, Other) a stavu (všechny/neukončené).
 
-Implementace:
+**Implementace:**
 
 MainActivity obsahuje Spinner pro filtrování a načítání návyků z databáze přes DAO metody.
 
 ### 2. Přidání nového návyku
 
-Funkce:
+**Funkce:**
 
 Formulář umožňuje zadat název, kategorii, prioritu a volitelně datum a čas.
 Návyky jsou ukládány do databáze přes HabitDao.
 
-Implementace:
+**Implementace:**
 
 AddHabitActivity zajišťuje sběr dat a volání metody insertHabit().
 
 ### 3. Úprava existujícího návyku
 
-Funkce:
+**Funkce:**
 
 Kliknutím na návyk v seznamu lze upravit jeho detaily.
 
