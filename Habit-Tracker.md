@@ -32,36 +32,36 @@ AddHabitActivity zajišťuje sběr dat a volání metody insertHabit().
 
 Kliknutím na návyk v seznamu lze upravit jeho detaily.
 
-Implementace:
+**Implementace:**
 
 ID návyku je předáno do AddHabitActivity pomocí Intent, kde jsou data načtena a upravena přes updateHabit().
 
 ### 4. Odstranění návyku
 
-Funkce:
+**Funkce:**
 
 U každého návyku v seznamu je tlačítko pro odstranění.
 
-Implementace:
+**Implementace:**
 
 Kliknutím na tlačítko se volá metoda deleteHabit() v HabitDao.
 
 ### 5. Označení návyku jako dokončeného
 
-Funkce:
+**Funkce:**
 
 Zaškrtávací tlačítko umožňuje označit návyk jako dokončený.
 
-Implementace:
+**Implementace:**
 
 Stav isCompleted je aktualizován v databázi přes updateHabit().
 
 ### 6. Export do kalendáře
 
-Funkce:
+**Funkce:**
 
 Export návyků s nastaveným datem a časem do .ics formátu.
 
-Implementace:
+**Implementace:**
 
 Data jsou načtena z databáze, zpracována do formátu .ics a nabídnuta k sdílení přes FileProvider.
