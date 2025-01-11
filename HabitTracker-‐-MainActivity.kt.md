@@ -201,6 +201,25 @@ END:VCALENDAR
 ```
 
 ## Export do .ics
+Pro exportování a zápis do souboru je potřeba do AndroidManifest.xml vložit:
+```
+<Application>
+...
+<provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+...
+</Application>
+```
+Tento blok kódu je konfigurace pro FileProvider v souboru AndroidManifest.xml. FileProvider je součást Android knihovny, která umožňuje aplikacím bezpečně sdílet soubory uložené v jejich privátním úložišti s ostatními aplikacemi. Zajišťuje, že přístup k souborům je bezpečný a kontrolovaný.
+
+
 ### Filtr validních návyků
 ```
     // Export do .ics
