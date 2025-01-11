@@ -62,11 +62,12 @@ Tato část kódu zajišťuje deklaraci potřebných proměnných a získání h
 * `{ _, year, month, dayOfMonth ->` je LAMBDA funkce, která se spustí po výběru data:
 * nastavení hodnoty `selectedDate` na formátovanou hodnotu pomocí `String.Format`, kde `"%04d%` stojí pro čtyřmístné číslo doplněné nulami, pokud má méně než čtyři cifry.. month + 1 protože v DatePickerDialog je měsíc indexovaný od nuly. 
 
-* `calendar.get(Calendar.YEAR)` , calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH)).show()`
+* `calendar.get(Calendar.YEAR)` , calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH)` třetí parametr metody `DatePickerDialog()`. Díky této části kódu se při otevření dialogu začíná na aktuálním "dnešním" datumu. 
+
+* `.show()` zobrazí dialogové okno pro výběr data
 
 
-
-
+## Nastavení času
 ```
         // Nastavení času
         btnSetTime.setOnClickListener {
@@ -77,6 +78,12 @@ Tato část kódu zajišťuje deklaraci potřebných proměnných a získání h
             }, calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), true).show()
         }
 ```
+Tato část kódu funguje téměř stejně, jako předchozí část pro získání data, jen se pracuje s jinými jednotkami. 
+
+
+# Uložení a validace návyku
+
+## Deklarace proměnných a načtení hodnot
 ```
         // Uložení návyku
         btnSaveHabit.setOnClickListener {
@@ -84,6 +91,10 @@ Tato část kódu zajišťuje deklaraci potřebných proměnných a získání h
             val category = spHabitCategory.selectedItem.toString()
             val priority = spHabitPriority.selectedItem.toString()
 ```
+Načtení dat zadaných uživatelem.
+
+
+## Validace
 ```
             // Validace názvu návyku
             if (name.isNotEmpty()) {
@@ -93,6 +104,12 @@ Tato část kódu zajišťuje deklaraci potřebných proměnných a získání h
                     selectedDate != null -> selectedDate
                     else -> null
                 }
+```
+PODMÍNKA: název návyku nesmí být prázdný, ošetřeno díky: `name.isNotEmpty()`, pokud je splněno, tak se do proměnné `dateTime` načtou hodnoty v závislosti na tom, které byly vybrány. Nemusel být vybrán ani čas a ani datum, mohlo být vybráno pouze jedno, nebo bylo vybráno oboje. 
+
+
+
+```
 
                 val habit = Habit(
                     name = name,
@@ -101,7 +118,12 @@ Tato část kódu zajišťuje deklaraci potřebných proměnných a získání h
                     dateTime = dateTime,
                     isCompleted = false
                 )
+```
+Dále, pokud je podmínka (má jméno) splněna, deklaruje se proměnná `habit` typu `Habit` inicializuje jí pomocí naplněním daty. 
 
+
+## Vložení nového habitu do databáze
+```
                 CoroutineScope(Dispatchers.IO).launch {
                     database.habitDao().insertHabit(habit)
                     withContext(Dispatchers.Main) {
@@ -109,9 +131,21 @@ Tato část kódu zajišťuje deklaraci potřebných proměnných a získání h
                         finish()
                     }
                 }
+```
+Dále, pokud je podmínka splněná, provede se asynchronní vložení nového návyku `Habit()` do databáze pomocí kotlin Corutines.
+* `CoroutineScope(Dispatchers.IO).launch {` vytvoří nový asynchronní úlohu na vlákně určeném pro operace typu I/O
+* `database.habitDao().insertHabit(habit)` volá metodu insertHabit() z HabitDao, která vloží nový návyk do databáze.
+* `withContext(Dispatchers.Main) {` po vložení nováho návyku do databáze se přepíná zpět na hlavní vlákno a udělá následující:
+* `Toast.makeText` vypíše text o úspěšném uložení návyku
+* `finish()` ukončí aktuální aktivitu a vrátí se na předchozí (ActivityMain.kt)
+
+
+## Pokud nový návyk nesplňuje podmínku
+```
             } else {
                 Toast.makeText(this, "Please enter a habit name", Toast.LENGTH_SHORT).show()
             }
         }
     }
 ```
+Při nesplnění podmínky, aby nový návyk obsahoval název, se vypíše text pomocí `Toast.makeText()` a nic se nikam neuloží. Uživatel musí napravit chybu a znovu zkusit uložit.
