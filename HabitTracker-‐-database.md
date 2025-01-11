@@ -1,5 +1,7 @@
 # Entita Habit
 
+Entita představuje tabulku v databázi, která uchovává informace o návycích.
+
 ```
 @Entity(tableName = "habits")
 data class Habit(
