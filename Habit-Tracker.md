@@ -6,8 +6,7 @@ Aplikace Habit Tracker byla vyvinuta pro správu každodenních návyků. Umož�
 
 ### 1. Zobrazení návyků
 
-### Funkce:
-***
+Funkce:
 
 Zobrazení všech návyků v seznamu pomocí RecyclerView.
 Možnost filtrování podle kategorií (Home, Work, Other) a stavu (všechny/neukončené).
