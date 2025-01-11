@@ -1,6 +1,6 @@
 # Entita Habit
 
-
+```
 @Entity(tableName = "habits")
 data class Habit(
     @PrimaryKey(autoGenerate = true)
@@ -11,3 +11,4 @@ data class Habit(
     val dateTime: String?,
     val isCompleted: Boolean = false
 )
+```
