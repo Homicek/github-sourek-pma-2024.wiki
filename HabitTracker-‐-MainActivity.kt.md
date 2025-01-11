@@ -151,10 +151,10 @@ Na tlačítku je opět nastavený posluchač, po kliknutí na tlačítko se stan
         })
     }
 ```
-Volá metodu `getAllHabits()` z `HabitDao()` a vrací návyky jako <LiveData>, což zajišťuje, že aplikace automaticky aktualizuje zobrazení, pokud se data v databázi změní. 
+Volá metodu `getAllHabits()` z `HabitDao()` a vrací návyky jako <LiveData>, což zajišťuje, že aplikace automaticky aktualizuje zobrazení, pokud se data v databázi změní. `.obsereve` připojuje Observer k LiveDatům, který určuje, co se stane když se data změní. V tomto případě se stane `habitAdapter.setHabits(habits)`, tedy aktualizuje se adaptér, který zajišťuje propojení dat s layoutem. 
 
 
-
+## Načtení neukončených habitů
 ```
     // Načtení neukončených habitů
     private fun loadIncompleteHabits() {
@@ -163,6 +163,10 @@ Volá metodu `getAllHabits()` z `HabitDao()` a vrací návyky jako <LiveData>, c
         })
     }
 ```
+Viz předchozí metoda s rozdílem, že v habitDao() se načtou pouze nedokončené návyky.
+
+
+## Načtení habitů podle kategorie
 ```
     // Načtení habitů podle kategorie
     private fun loadHabitsByCategory(category: String) {
@@ -171,6 +175,33 @@ Volá metodu `getAllHabits()` z `HabitDao()` a vrací návyky jako <LiveData>, c
         })
     }
 ```
+Viz předchozí metody, s tím že v habitDao() se použije metoda `getHabitsByCategory(category)` s parametrem `Category` získaným ze spinneru.
+
+***
+# Export dat z databáze do .ics souboru
+.ics (iCalendar) je formát souboru používaný pro ukládání a výměnu informací o kalendáři, jako jsou schůzky, události, plánované aktivity nebo připomenutí. Tento formát je široce podporován mnoha kalendářovými aplikacemi a platformami, včetně:
+* Google Calendar
+* Microsoft Outlook
+* Apple Calendar
+
+## Struktura a formát
+.ics soubory jsou textové soubory založené na standardu iCalendar (definovaném v RFC 5545). Obsahují různé textové atributy a hodnoty, které popisují jednotlivé události nebo kalendářové informace. Příklad takového .ics souboru:
+```
+BEGIN:VCALENDAR
+VERSION:2.0
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+SUMMARY:Meeting with John
+DESCRIPTION:Discuss project milestones
+LOCATION:Conference Room A
+DTSTART:20250115T090000Z
+DTEND:20250115T100000Z
+END:VEVENT
+END:VCALENDAR
+```
+
+## Export do .ics
+### Filtr validních návyků
 ```
     // Export do .ics
     private fun exportToICS(habits: List<Habit>) {
@@ -179,20 +210,46 @@ Volá metodu `getAllHabits()` z `HabitDao()` a vrací návyky jako <LiveData>, c
             Toast.makeText(this, "No valid habits to export", Toast.LENGTH_SHORT).show()
             return
         }
+```
+`val habitsWithDateTime` filtruje pouze návyky, které mají nastavený datum a čas, a to díky `!=null` a `it.dateTime.isNotEmpty()`
+
+Dále je zde podmínka pro případ, kdy jsou všechny návyky prázdné. V tom případě se vrátí upozornění, že nejsou žádné návyky k exportu.
+
+
+### Příprava souboru
+```
 
         try {
             val fileName = "habits_export.ics"
             val file = File(getExternalFilesDir(null), fileName)
             val writer = FileWriter(file)
+```
+Připraví se proměnná s názvem souboru, následně se soubor vytvoří v adresáři aplikace a pomocí `FileWriter(file)` se do něj budou zapisovat data.
 
+
+### Zápis do hlavičky souboru
+```
             // Hlavička .ics souboru
             writer.write("BEGIN:VCALENDAR\n")
             writer.write("VERSION:2.0\n")
             writer.write("CALSCALE:GREGORIAN\n")
+```
+Na základně standardizovaného formátu se vytvoří hlavička souboru.
+
+Do souboru se píše pomocí `writer.write("Obsah")`
+
+
+### Formátování dat
+```
 
             val formatter = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
             val icsFormatter = SimpleDateFormat("yyyyMMdd'T'HHmmss'Z'", Locale.getDefault())
+```
+Vytvoříme si proměnnou, která ze String převede data do časového formátu. Následně si vytvoříme další proměnnou, která převede data z obecného časového formátu na časový formát požadovaný .ics standardem.
 
+
+### Zápis jednotlivých událostí
+```
             // Zápis jednotlivých událostí
             habitsWithDateTime.forEach { habit ->
                 try {
@@ -211,11 +268,26 @@ Volá metodu `getAllHabits()` z `HabitDao()` a vrací návyky jako <LiveData>, c
                     Log.e("ExportDebug", "Failed to process habit: ${habit.name}, Error: ${e.message}")
                 }
             }
+```
+`habitsWithDateTime.forEach{}` určuje, co se stane s každým záznamem (každým návykem), který obsahuje datum a čas.
+
+Nejdříve se naformátuje čas pomocí formatterů z předchozího kroku, dále se naformátuje požadovaný konec plánované akce (automaticky nastaveno na jednu hodinu od začátku). 
+
+Po získání všech potřebných dat, se do souboru začnou vypisovat údaje o návycích. 
+
+
+### Ukončení souboru
+```
 
             // Ukončení souboru
             writer.write("END:VCALENDAR\n")
             writer.close()
+```
+Jednoduchý footer souboru dle standardizace.
 
+
+# Sdílení vygenerovaného souboru
+```
             // Sdílení souboru
             shareICSFile(file)
         } catch (e: Exception) {
@@ -224,6 +296,10 @@ Volá metodu `getAllHabits()` z `HabitDao()` a vrací návyky jako <LiveData>, c
         }
     }
 ```
+Po vygenerovaní celého souboru se ukáže dialogové okno pro sdílení dostupnými aplikacemi metodou `shareICSFile(file)`, definovanou níže.
+
+
+## Sdílení vygenerovaného ICS souboru
 ```
     // Sdílení .ics souboru
     private fun shareICSFile(file: File) {
@@ -235,5 +311,25 @@ Volá metodu `getAllHabits()` z `HabitDao()` a vrací návyky jako <LiveData>, c
         startActivity(Intent.createChooser(intent, "Share Calendar File"))
     }
 }
-
 ```
+Vytvoření nové metody `shareICSFile(file: File)`, která přijímá objekt typu File.
+
+`val uri = androidx.core.content.FileProvider.getUriForFile(this, "$packageName.fileprovider", file)`
+* `.FileProvider` zajišťuje bezpečné předání souboru z lokálního úložiště aplikace
+* `.getUriForFile` generuje URI (Uniform Resource Identifier) pro předaný soubor
+* `this` udává kontext aktuální aktivity
+* `$packageName.fileprovider` odkazuje na definici FilePrvideru v AndroidMainfestu.xml
+* `file` Soubor, pro který se generuje URI
+
+
+`val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/calendar"
+            putExtra(Intent.EXTRA_STREAM, uri)
+        }`
+* `Intent.ACTION_SEND` Označuje, že uživatel bude sdílet obsah (soubor) s jinými aplikacemi.
+* `type:` Nastavuje MIME typ souboru jako `text/calendar`, což odpovídá formátu .ics.
+* `putExtra(Intent.EXTRA_STREAM, uri)` Přidává URI souboru jako přílohu k sdílení.
+
+
+
+`startActivity(Intent.createChooser(intent, "Share Calendar File"))` otevře dialog, ve kterém si uživatel může vybrat aplikaci pro sdílení souboru.
