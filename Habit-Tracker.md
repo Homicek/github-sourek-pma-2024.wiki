@@ -2,6 +2,8 @@
 
 Aplikace Habit Tracker byla vyvinuta pro správu každodenních návyků. Umožňuje uživatelům plánovat, sledovat a organizovat jejich návyky, přičemž podporuje funkce jako přidávání, úpravy, odstraňování, filtrování a export do kalendáře. Tato stránka dokumentuje jednotlivé komponenty aplikace a popisuje jejich hlavní funkce a rozhodnutí, která byla při vývoji učiněna.
 
+***
+
 ## Hlavní funkce aplikace
 
 ### 1. Zobrazení návyků
@@ -65,3 +67,8 @@ Export návyků s nastaveným datem a časem do .ics formátu.
 **Implementace:**
 
 Data jsou načtena z databáze, zpracována do formátu .ics a nabídnuta k sdílení přes FileProvider.
+
+***
+## Závěr
+
+Aplikace Habit Tracker poskytuje uživatelům jednoduché a efektivní prostředí pro správu jejich návyků. Tato stránka dokumentuje klíčové komponenty a rozhodnutí, která vedla k vytvoření aplikace. Pokud byste chtěli navrhnout další vylepšení, napište je do sekce "Nápady na rozšíření".
