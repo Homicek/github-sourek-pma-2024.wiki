@@ -84,3 +84,17 @@ Nastaví listener na tlačítko pro odstranění a určuje co se v tom případ�
 ```
     override fun getItemCount(): Int = habits.size
 ```
+
+
+## Aktualizace seznam dat v habits
+```
+    fun setHabits(habits: List<Habit>) {
+        this.habits = habits
+        notifyDataSetChanged()
+    }
+```
+Definice metody setHabits s parametrem habits <List>. 
+
+`this.habits = habits` přepisuje stávající seznam návyků novým seznamem, předaným jako parametr metody. 
+
+`notifyDataSetChanged()` informuje RecyclerView o tom, že data byla změněna. RecylerView následně znovu vykreslí všechny položky do nového seznamu dat. 
