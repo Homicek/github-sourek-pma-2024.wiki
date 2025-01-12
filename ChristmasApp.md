@@ -172,7 +172,7 @@ načte vlastní layout pro dialogové okno z `dialog_add_gift.xml` a najde tam v
 
 
 
-
+### Zobrazení dialogového okna pro přidání položky
 ```
         AlertDialog.Builder(this)
             .setTitle("Add Gift")
@@ -197,6 +197,7 @@ Do proměnné `name` načte text zadaným uživatelem a zkontroluje, zda není o
 
 
 
+### Zobrazení dialogového okna pro odstranění položky
 ```
     private fun showDeleteConfirmationDialog(position: Int) {
         AlertDialog.Builder(this)
