@@ -217,6 +217,7 @@ Opět se jedná o metodu pro dialogové okno, s parametry pro vzhled a text okna
 
 
 
+### Metoda pro uložení seznamu dárků
 ```
     private fun saveGifts() {
         val sharedPreferences = getSharedPreferences("GiftApp", Context.MODE_PRIVATE)
@@ -230,6 +231,7 @@ Metoda, která ukládá aktuální seznam dárků (gifts) do `SharedPreferences`
 
 
 
+### Metoda pro načtení seznamu dárků
 ```
     private fun loadGifts() {
         val sharedPreferences = getSharedPreferences("GiftApp", Context.MODE_PRIVATE)
